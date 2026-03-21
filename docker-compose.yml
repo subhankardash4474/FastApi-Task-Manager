@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: taskmanager
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: taskmanager_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: Production
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRY_MINUTES: 60
+      HASH_ALGORITHM: bcrypt
+      databaseUrl: postgresql://taskmanager:secret123@db:5432/taskmanager_db
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

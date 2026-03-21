@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI Task Manager - Production-Grade Project Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warn: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --code-bg: #0f172a;
+            --code-fg: #e2e8f0;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 12px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+            padding: 28px;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-fg);
+            padding: 18px;
+            overflow-x: auto;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        code {
+            background-color: #e2e8f0;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        ul, ol { margin-left: 20px; }
+        li { margin-bottom: 4px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) { background: #f8fafc; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .done    { background: var(--accent); }
+        .todo    { background: var(--primary-light); }
+        .critical{ background: var(--danger); }
+
+        .toc {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+
+        .toc h2 { margin-bottom: 12px; }
+
+        .toc ol {
+            columns: 2;
+            column-gap: 32px;
+        }
+
+        .toc a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .toc a:hover { text-decoration: underline; }
+
+        .endpoint-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            margin-right: 8px;
+        }
+
+        .get    { background: var(--accent); }
+        .post   { background: var(--primary-light); }
+        .put    { background: var(--warn); }
+        .delete { background: var(--danger); }
+        .patch  { background: #8b5cf6; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============================================================ -->
+<!--  HEADER                                                       -->
+<!-- ============================================================ -->
+<h1>FastAPI Task Manager API</h1>
+<p class="subtitle">
+    Production-Grade Project Documentation &mdash; Architecture, Roadmap &amp; Deployment Guide
+</p>
+
+<!-- ============================================================ -->
+<!--  TABLE OF CONTENTS                                            -->
+<!-- ============================================================ -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#overview">Project Overview</a></li>
+        <li><a href="#progress">Progress Tracker</a></li>
+        <li><a href="#architecture">System Architecture</a></li>
+        <li><a href="#project-structure">Project Structure</a></li>
+        <li><a href="#config">Configuration Management</a></li>
+        <li><a href="#data-model">Data Model &amp; Database</a></li>
+        <li><a href="#endpoints">API Endpoints</a></li>
+        <li><a href="#validation">Validation &amp; Error Handling</a></li>
+        <li><a href="#auth">Authentication &amp; Authorization</a></li>
+        <li><a href="#logging">Logging &amp; Monitoring</a></li>
+        <li><a href="#testing">Testing Strategy</a></li>
+        <li><a href="#docker">Docker &amp; Containerisation</a></li>
+        <li><a href="#cicd">CI / CD Pipeline</a></li>
+        <li><a href="#deployment">Vercel Deployment</a></li>
+        <li><a href="#security">Security Hardening</a></li>
+        <li><a href="#learning">Learning Outcomes</a></li>
+    </ol>
+</div>
+
+<!-- ============================================================ -->
+<!--  1. PROJECT OVERVIEW                                          -->
+<!-- ============================================================ -->
+<div class="section" id="overview">
+    <h2>1. Project Overview</h2>
+    <p>
+        The Task Manager API is a RESTful backend application built with
+        <strong>FastAPI</strong>. It allows users to create, read, update, and
+        delete daily tasks. The goal is to evolve this project from a learning
+        exercise into a <strong>production-grade, deployable service</strong>
+        with proper architecture, security, observability, testing, and CI/CD.
+    </p>
+
+    <h3>Tech Stack</h3>
+    <table>
+        <tr><th>Layer</th><th>Technology</th></tr>
+        <tr><td>Framework</td><td>FastAPI</td></tr>
+        <tr><td>Language</td><td>Python 3.12</td></tr>
+        <tr><td>Validation</td><td>Pydantic v2</td></tr>
+        <tr><td>ORM</td><td>SQLAlchemy 2.0 (Mapped columns)</td></tr>
+        <tr><td>Database</td><td>SQLite (dev) &rarr; PostgreSQL (prod)</td></tr>
+        <tr><td>Migrations</td><td>Alembic</td></tr>
+        <tr><td>Auth</td><td>JWT (python-jose) + passlib (bcrypt) + OAuth2PasswordBearer</td></tr>
+        <tr><td>Config</td><td>YAML (properties.yaml) + .env (python-dotenv)</td></tr>
+        <tr><td>Logging</td><td>Python logging (JSON, rotating file)</td></tr>
+        <tr><td>Testing</td><td>pytest + httpx (AsyncClient)</td></tr>
+        <tr><td>Container</td><td>Docker + Docker Compose</td></tr>
+        <tr><td>CI/CD</td><td>GitHub Actions</td></tr>
+        <tr><td>Deployment</td><td>Vercel (serverless)</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--  2. PROGRESS TRACKER                                          -->
+<!-- ============================================================ -->
+<div class="section" id="progress">
+    <h2>2. Progress Tracker</h2>
+    <p>Quick view of what is built vs what remains.</p>
+
+    <table>
+        <tr><th>Feature</th><th>Status</th><th>Notes</th></tr>
+        <tr>
+            <td>YAML-based configuration</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>readyaml.py</code> + <code>properties.yaml</code></td>
+        </tr>
+        <tr>
+            <td>Environment-based secrets (<code>.env</code>)</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>python-dotenv</code> with <code>load_dotenv()</code>; env-conditional DB URL and engine echo</td>
+        </tr>
+        <tr>
+            <td>Structured JSON logging</td>
+            <td><span class="badge done">DONE</span></td>
+            <td>Rotating file handler, console handler</td>
+        </tr>
+        <tr>
+            <td>Database layer (SQLAlchemy engine &amp; session)</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>database.py</code> with generator-based <code>get_db</code> for <code>Depends()</code></td>
+        </tr>
+        <tr>
+            <td>FastAPI dependency injection for DB session</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>Depends(dbcon.get_db)</code> used across all auth endpoints</td>
+        </tr>
+        <tr>
+            <td>SQLAlchemy ORM models</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>model.py</code> &mdash; <code>TaskManager</code> + <code>User</code> with FK relationship and mixins</td>
+        </tr>
+        <tr>
+            <td>Pydantic request schemas</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>TaskSchema</code>, <code>UserCreateSchema</code>, <code>UserStateChangeSchema</code>, <code>TokenSchema</code></td>
+        </tr>
+        <tr>
+            <td>Health Check &amp; System Info endpoints</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>GET /health-check</code>, <code>GET /sysinfo</code></td>
+        </tr>
+        <tr>
+            <td>User registration &amp; management</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>POST /create-user</code>, <code>POST /activate-user</code>, <code>POST /deactivate-user</code></td>
+        </tr>
+        <tr>
+            <td>JWT Authentication (login &amp; token generation)</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>POST /access-token</code> via <code>OAuth2PasswordRequestForm</code></td>
+        </tr>
+        <tr>
+            <td>Auth service layer</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>services/auth_service.py</code> &mdash; hashing, verification, JWT encode/decode, <code>get_current_user</code></td>
+        </tr>
+        <tr>
+            <td>Task CRUD endpoints (Create, Read, Update, Delete)</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>routers/task.py</code> &mdash; POST, GET all, GET by id, PUT, DELETE</td>
+        </tr>
+        <tr>
+            <td>Protect task CRUD routes with <code>Depends(get_current_user)</code></td>
+            <td><span class="badge done">DONE</span></td>
+            <td>All task endpoints require a valid JWT; queries scoped by <code>user_id</code></td>
+        </tr>
+        <tr>
+            <td>Pydantic response &amp; update schemas</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>TaskResponseSchema</code> (with <code>from_attributes</code>), <code>TaskUpdateSchema</code> (partial)</td>
+        </tr>
+        <tr>
+            <td>Database table auto-creation</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>Base.metadata.create_all(bind=db.engine)</code> in <code>main.py</code></td>
+        </tr>
+        <tr>
+            <td>System endpoints extracted to router</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>routers/system.py</code> &mdash; <code>/health-check</code>, <code>/sysinfo</code></td>
+        </tr>
+        <tr>
+            <td>Pagination, filtering, sorting</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>GET /tasks</code> supports <code>?status=</code>, <code>?page=</code>, <code>?limit=</code>, <code>?sort_by=</code>, <code>?order=</code></td>
+        </tr>
+        <tr>
+            <td>Global exception handlers</td>
+            <td><span class="badge done">DONE</span></td>
+            <td>HTTP, validation, and catch-all handlers in <code>main.py</code>; dev/prod error detail toggling</td>
+        </tr>
+        <tr>
+            <td>CORS middleware</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>CORSMiddleware</code> &mdash; <code>["*"]</code> in dev, env-controlled in prod</td>
+        </tr>
+        <tr>
+            <td>Rate limiting</td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>slowapi</code> &mdash; 100 req/min per IP default</td>
+        </tr>
+        <tr>
+            <td>Unit &amp; integration tests</td>
+            <td><span class="badge done">DONE</span></td>
+            <td>pytest + TestClient + in-memory SQLite; 17 tests across health, auth, CRUD</td>
+        </tr>
+        <tr>
+            <td><code>requirements.txt</code></td>
+            <td><span class="badge done">DONE</span></td>
+            <td>All dependencies listed</td>
+        </tr>
+        <tr>
+            <td><code>.gitignore</code> / <code>.env.example</code></td>
+            <td><span class="badge done">DONE</span></td>
+            <td><code>.env</code>, <code>__pycache__</code>, <code>.db</code>, logs excluded; env template committed</td>
+        </tr>
+        <tr>
+            <td>Alembic migrations</td>
+            <td><span class="badge todo">TODO</span></td>
+            <td>Versioned schema changes for production</td>
+        </tr>
+        <tr>
+            <td>Docker &amp; Docker Compose</td>
+            <td><span class="badge todo">TODO</span></td>
+            <td>Dockerfile, docker-compose.yml</td>
+        </tr>
+        <tr>
+            <td>CI/CD (GitHub Actions)</td>
+            <td><span class="badge todo">TODO</span></td>
+            <td>Lint &rarr; Test &rarr; Build &rarr; Deploy</td>
+        </tr>
+        <tr>
+            <td>Vercel deployment</td>
+            <td><span class="badge todo">TODO</span></td>
+            <td><code>vercel.json</code> + serverless adapter</td>
+        </tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--  3. SYSTEM ARCHITECTURE                                       -->
+<!-- ============================================================ -->
+<div class="section" id="architecture">
+    <h2>3. System Architecture (Production Target)</h2>
+
+<pre>
+Client (Browser / Mobile / Postman)
+        │
+        ▼
+   ┌─────────────────────────────────────────────┐
+   │              Vercel Edge / CDN               │
+   └──────────────────┬──────────────────────────┘
+                      │  HTTPS
+                      ▼
+   ┌─────────────────────────────────────────────┐
+   │           FastAPI Application                │
+   │                                              │
+   │  ┌───────────┐  ┌────────────┐  ┌────────┐  │
+   │  │   CORS    │→ │Rate Limiter│→ │  Auth  │  │
+   │  │Middleware  │  │ Middleware │  │Middleware│  │
+   │  └───────────┘  └────────────┘  └────────┘  │
+   │         │                                    │
+   │         ▼                                    │
+   │  ┌──────────────────────────────────┐        │
+   │  │         API Routers              │        │
+   │  │  /health  /tasks  /auth          │        │
+   │  └──────────┬───────────────────────┘        │
+   │             │                                │
+   │             ▼                                │
+   │  ┌──────────────────────────────────┐        │
+   │  │     Pydantic Validation Layer    │        │
+   │  │  Request Schemas + Response DTOs │        │
+   │  └──────────┬───────────────────────┘        │
+   │             │                                │
+   │             ▼                                │
+   │  ┌──────────────────────────────────┐        │
+   │  │   SQLAlchemy ORM / Repository    │        │
+   │  │   Session via Depends(get_db)    │        │
+   │  └──────────┬───────────────────────┘        │
+   │             │                                │
+   └─────────────┼────────────────────────────────┘
+                 │
+                 ▼
+   ┌─────────────────────────────────────────────┐
+   │     SQLite (dev) / PostgreSQL (prod)        │
+   │     Alembic Migrations                      │
+   └─────────────────────────────────────────────┘
+</pre>
+</div>
+
+<!-- ============================================================ -->
+<!--  4. PROJECT STRUCTURE                                         -->
+<!-- ============================================================ -->
+<div class="section" id="project-structure">
+    <h2>4. Project Structure (Target)</h2>
+
+<pre>
+fastapi-task-manager/
+│
+├── main.py                  # FastAPI app, router includes, system endpoints
+├── database.py              # Engine, SessionLocal, get_db dependency (env-aware)
+├── model.py                 # SQLAlchemy ORM models (TaskManager + User)
+├── schema.py                # Pydantic schemas (Task, UserCreate, Token, etc.)
+├── readyaml.py              # YAML config reader utility
+├── logger.py                # JSON structured logging setup
+├── properties.yaml          # Centralised non-secret app configuration
+├── .env                     # Secrets: JWT key, DB URL, env profile (never commit)
+│
+├── routers/
+│   └── authentication.py    # Auth endpoints: register, login, activate, deactivate
+│   (future)
+│   ├── tasks.py             # CRUD endpoints for /tasks
+│   └── system.py            # /health-check, /sysinfo (extract from main.py)
+│
+├── services/
+│   ├── __init__.py
+│   └── auth_service.py      # Password hashing, JWT encode/decode, get_current_user
+│   (future)
+│   └── task_service.py      # Business logic for tasks
+│
+│  (future directories)
+├── middleware/               # CORS, rate limiting
+├── tests/                   # pytest + TestClient
+├── alembic/                 # Database migration scripts
+│
+├── Documentaion/
+│   └── TaskManger FastAPI Project.html
+│
+│  (future files)
+├── .env.example             # Template for env vars
+├── .gitignore
+├── requirements.txt         # Pinned dependencies
+├── Dockerfile
+├── docker-compose.yml
+├── vercel.json              # Vercel serverless config
+├── alembic.ini
+└── README.md
+</pre>
+</div>
+
+<!-- ============================================================ -->
+<!--  5. CONFIGURATION                                             -->
+<!-- ============================================================ -->
+<div class="section" id="config">
+    <h2>5. Configuration Management</h2>
+
+    <h3>Current Implementation</h3>
+    <p>
+        The project uses a <strong>two-tier configuration</strong> approach:
+    </p>
+    <ul>
+        <li>
+            <strong><code>properties.yaml</code></strong> (via <code>readyaml.py</code>)
+            &mdash; Non-secret config: log settings, pool sizes, endpoint paths, API metadata.
+        </li>
+        <li>
+            <strong><code>.env</code></strong> (via <code>python-dotenv</code>)
+            &mdash; Secrets and environment-specific overrides: JWT keys, DB URL for production,
+            environment profile.
+        </li>
+    </ul>
+    <p>
+        <code>database.py</code> calls <code>load_dotenv()</code> at module load and uses
+        <code>ENVIRONMENT</code> to switch between the YAML-defined SQLite URL (dev) and the
+        env-var-provided database URL (prod). The engine's <code>echo</code> flag is also
+        conditional on the environment.
+    </p>
+
+    <h3>Current .env Variables</h3>
+<pre>
+ENVIRONMENT=Development
+JWT_EXPIRY_MINUTES=60
+JWT_SECRET_KEY=&lt;generated hex key&gt;
+JWT_ALGORITHM=HS256
+HASH_ALGORITHM=bcrypt
+#databaseUrl=                          # uncomment for prod PostgreSQL URL
+</pre>
+
+    <h3>Remaining Enhancements</h3>
+    <ul>
+        <li>
+            <strong><code>.env.example</code></strong> &mdash; Commit a
+            template with placeholder values so collaborators know which
+            env vars are required, while keeping actual <code>.env</code>
+            in <code>.gitignore</code>.
+        </li>
+        <li>
+            <strong>Add <code>.env</code> to <code>.gitignore</code></strong>
+            &mdash; The current <code>.env</code> contains a real JWT secret
+            key. It must never be committed.
+        </li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--  6. DATA MODEL & DATABASE                                     -->
+<!-- ============================================================ -->
+<div class="section" id="data-model">
+    <h2>6. Data Model &amp; Database</h2>
+
+    <h3>Current ORM Models (model.py)</h3>
+<pre>
+TaskManager
+───────────────────────────────────
+id            : Integer, PK, auto-increment
+user_id       : Integer, FK → user.id, NOT NULL
+title         : String, NOT NULL
+description   : String, nullable
+status        : String, NOT NULL, CHECK IN ('Pending','Completed')
+created_at    : TIMESTAMP, server default now()
+updated_at    : TIMESTAMP, server default now(), onupdate now()
+owner         → relationship("User", back_populates="tasks")
+
+User
+───────────────────────────────────
+id              : Integer, PK, auto-increment
+username        : String(60), UNIQUE, NOT NULL, indexed
+email           : String(255), UNIQUE, NOT NULL, indexed
+hashed_password : String(255), NOT NULL
+is_active       : Boolean, default True
+created_at      : TIMESTAMP, server default now()
+updated_at      : TIMESTAMP, server default now(), onupdate now()
+tasks           → relationship("TaskManager", back_populates="owner")
+</pre>
+
+    <h3>Database Session Pattern (implemented)</h3>
+    <p>
+        <code>database.py</code> provides a generator-based <code>get_db</code>
+        method that works with FastAPI's <code>Depends()</code>. The session
+        auto-commits on success, rolls back on error, and always closes:
+    </p>
+<pre>
+# Used in endpoints as:
+async def create_user(payload: UserCreateSchema, db: Session = Depends(dbcon.get_db)):
+    ...
+</pre>
+
+    <h3>Remaining Enhancements</h3>
+    <ol>
+        <li>
+            <strong>Table auto-creation on startup</strong> &mdash; Add a
+            <code>startup</code> event in <code>main.py</code> that calls
+            <code>Base.metadata.create_all(bind=engine)</code> so tables
+            exist before any request is served.
+        </li>
+        <li>
+            <strong>Alembic migrations</strong> &mdash; For any future schema
+            change (adding columns, indexes), use Alembic so production data
+            is never lost. Generate with
+            <code>alembic revision --autogenerate -m "description"</code>.
+        </li>
+        <li>
+            <strong>SQLite &rarr; PostgreSQL</strong> &mdash; SQLite is fine for
+            development, but production should use PostgreSQL for concurrency,
+            full SQL support, and Vercel/Neon/Supabase integration.
+        </li>
+        <li>
+            <strong>Index on <code>status</code></strong> &mdash; Add a
+            database index on the <code>status</code> column for efficient
+            filtering queries.
+        </li>
+    </ol>
+</div>
+
+<!-- ============================================================ -->
+<!--  7. API ENDPOINTS                                             -->
+<!-- ============================================================ -->
+<div class="section" id="endpoints">
+    <h2>7. API Endpoints</h2>
+
+    <h3>7.1 System Endpoints (implemented)</h3>
+
+    <div class="endpoint-card">
+        <span class="method get">GET</span> <code>/health-check</code>
+        <br>Returns <code>{"Status": "OK"}</code>. Used by uptime monitors and
+        load balancers to verify the service is alive.
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method get">GET</span> <code>/sysinfo</code>
+        <br>Returns API version, author, tech stack, logging, and database
+        metadata. Useful for debugging deployed environments.
+    </div>
+
+    <h3>7.2 Auth Endpoints (implemented)</h3>
+
+    <div class="endpoint-card">
+        <span class="method post">POST</span> <code>/create-user</code>
+        &mdash; <strong>Register User</strong>
+        <br>Accepts <code>UserCreateSchema</code> (username, email, password).
+        Hashes password with bcrypt and stores the user. Returns <code>201</code>
+        on success, <code>409</code> if user exists, <code>400</code> if
+        user exists but is deactivated.
+<pre>
+Request Body:
+{
+  "username": "john",
+  "useremail": "john@example.com",
+  "password": "securepass"
+}
+
+Response: 201 Created
+{
+  "message": "User created successfully",
+  "user_id": 1
+}
+</pre>
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method post">POST</span> <code>/access-token</code>
+        &mdash; <strong>Login / Generate JWT</strong>
+        <br>Accepts <code>OAuth2PasswordRequestForm</code> (standard form with
+        <code>username</code> + <code>password</code>). Validates credentials via
+        <code>auth_service.authenticate_user()</code> and returns a signed JWT.
+        Returns <code>401</code> on invalid credentials.
+<pre>
+Request: application/x-www-form-urlencoded
+  username=john&amp;password=securepass
+
+Response: 200 OK
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer"
+}
+</pre>
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method post">POST</span> <code>/activate-user</code>
+        &mdash; <strong>Activate User</strong>
+        <br>Accepts <code>UserStateChangeSchema</code> (username, email).
+        Sets <code>is_active = True</code>. Returns <code>404</code> if user
+        does not exist.
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method post">POST</span> <code>/deactivate-user</code>
+        &mdash; <strong>Deactivate User</strong>
+        <br>Accepts <code>UserStateChangeSchema</code> (username, email).
+        Sets <code>is_active = False</code>. Deactivated users cannot log in.
+        Returns <code>404</code> if user does not exist.
+    </div>
+
+    <h3>7.3 Task CRUD Endpoints (to implement)</h3>
+
+    <div class="endpoint-card">
+        <span class="method post">POST</span> <code>/tasks</code>
+        &mdash; <strong>Create Task</strong>
+        <br>Protected by <code>Depends(get_current_user)</code>. Creates a task
+        linked to the authenticated user via <code>user_id</code>.
+<pre>
+Request Body (+ Authorization: Bearer &lt;token&gt;):
+{
+  "title": "Complete Assignment",
+  "description": "Finish FastAPI project",
+  "status": "Pending"
+}
+
+Response: 201 Created
+{
+  "id": 1,
+  "title": "Complete Assignment",
+  "description": "Finish FastAPI project",
+  "status": "Pending",
+  "created_at": "2026-03-09T12:00:00",
+  "updated_at": "2026-03-09T12:00:00"
+}
+</pre>
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method get">GET</span> <code>/tasks</code>
+        &mdash; <strong>List All Tasks</strong>
+        <br>Protected. Returns only tasks belonging to the authenticated user.
+<pre>
+Query Parameters:
+  ?status=Pending          Filter by status
+  ?page=1&amp;limit=10        Pagination
+  ?sort_by=created_at      Sort field
+  ?order=desc              Sort order
+
+Response: 200 OK
+{
+  "items": [ ... ],
+  "total": 42,
+  "page": 1,
+  "limit": 10,
+  "pages": 5
+}
+</pre>
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method get">GET</span> <code>/tasks/{id}</code>
+        &mdash; <strong>Get Task By ID</strong>
+        <br>Protected. Returns <code>200</code> with the task object, or <code>404</code>
+        if not found or not owned by the current user.
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method put">PUT</span> <code>/tasks/{id}</code>
+        &mdash; <strong>Update Task</strong>
+        <br>Protected. Accepts partial or full update of <code>title</code>,
+        <code>description</code>, <code>status</code>.
+        Returns <code>200</code> with updated task, or <code>404</code>.
+    </div>
+
+    <div class="endpoint-card">
+        <span class="method delete">DELETE</span> <code>/tasks/{id}</code>
+        &mdash; <strong>Delete Task</strong>
+        <br>Protected. Returns <code>200</code> with confirmation message, or
+        <code>404</code>.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  8. VALIDATION & ERROR HANDLING                               -->
+<!-- ============================================================ -->
+<div class="section" id="validation">
+    <h2>8. Validation &amp; Error Handling</h2>
+
+    <h3>Request Validation (Pydantic)</h3>
+    <ul>
+        <li><code>title</code> &mdash; Required, minimum 1 character.</li>
+        <li><code>status</code> &mdash; Must match <code>Pending</code> or
+            <code>Completed</code> (enforced by Pydantic <code>pattern</code>
+            and by the DB <code>CHECK</code> constraint).</li>
+        <li>FastAPI automatically returns <code>422 Unprocessable Entity</code>
+            with field-level detail when validation fails.</li>
+    </ul>
+
+    <h3>Production Enhancements Needed</h3>
+    <ul>
+        <li>
+            <strong>Separate request and response schemas</strong> &mdash;
+            <code>TaskCreateSchema</code> (input), <code>TaskUpdateSchema</code>
+            (partial input, all fields optional),
+            <code>TaskResponseSchema</code> (output with <code>id</code>,
+            timestamps, <code>model_config = ConfigDict(from_attributes=True)</code>).
+        </li>
+        <li>
+            <strong>Global exception handler</strong> &mdash; Register handlers
+            for <code>HTTPException</code>, <code>RequestValidationError</code>,
+            and a catch-all <code>Exception</code> handler that logs the
+            traceback and returns a safe <code>500</code> response (no internal
+            details leaked).
+        </li>
+    </ul>
+
+    <h3>Standard Error Response Shape</h3>
+<pre>
+{
+  "success": false,
+  "error": {
+    "code": 404,
+    "type": "NOT_FOUND",
+    "message": "Task with id 99 does not exist."
+  }
+}
+</pre>
+
+    <h3>HTTP Status Code Reference</h3>
+    <table>
+        <tr><th>Code</th><th>Meaning</th><th>When</th></tr>
+        <tr><td>200</td><td>OK</td><td>Successful read / update / delete</td></tr>
+        <tr><td>201</td><td>Created</td><td>Successful task creation</td></tr>
+        <tr><td>400</td><td>Bad Request</td><td>Malformed JSON</td></tr>
+        <tr><td>401</td><td>Unauthorized</td><td>Missing or invalid JWT</td></tr>
+        <tr><td>403</td><td>Forbidden</td><td>Valid JWT but insufficient permissions</td></tr>
+        <tr><td>404</td><td>Not Found</td><td>Task ID does not exist</td></tr>
+        <tr><td>422</td><td>Validation Error</td><td>Pydantic validation failure</td></tr>
+        <tr><td>429</td><td>Too Many Requests</td><td>Rate limit exceeded</td></tr>
+        <tr><td>500</td><td>Internal Server Error</td><td>Unhandled exception</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--  9. AUTHENTICATION                                            -->
+<!-- ============================================================ -->
+<div class="section" id="auth">
+    <h2>9. Authentication &amp; Authorization</h2>
+
+    <h3>Architecture</h3>
+    <p>
+        The auth system is split into two modules for separation of concerns:
+    </p>
+    <ul>
+        <li><strong><code>services/auth_service.py</code></strong> &mdash; All business logic
+            (password hashing, JWT encode/decode, user validation, <code>get_current_user</code> dependency).</li>
+        <li><strong><code>routers/authentication.py</code></strong> &mdash; HTTP endpoint handlers
+            that delegate to the service layer.</li>
+    </ul>
+
+    <h3>Auth Flow (implemented)</h3>
+    <ol>
+        <li>User calls <code>POST /create-user</code> with username, email, and password.
+            Password is hashed with <code>bcrypt</code> (via <code>passlib.CryptContext</code>)
+            before storage in the <code>User</code> table.</li>
+        <li>User calls <code>POST /access-token</code> with
+            <code>OAuth2PasswordRequestForm</code> (username + password).
+            Server validates credentials via <code>authenticate_user()</code>
+            and returns a signed JWT containing <code>sub</code> (username),
+            <code>id</code> (user_id), and <code>exp</code> (expiry).</li>
+        <li>Client sends the token in the <code>Authorization: Bearer &lt;token&gt;</code>
+            header on subsequent requests.</li>
+        <li>The <code>get_current_user</code> dependency (using FastAPI's
+            <code>OAuth2PasswordBearer</code>) extracts the token, decodes it
+            with <code>python-jose</code>, verifies signature and expiry,
+            loads the user from DB, and checks <code>is_active</code>.
+            Returns <code>401</code> if anything fails.</li>
+    </ol>
+
+    <h3>Service Functions (services/auth_service.py)</h3>
+    <table>
+        <tr><th>Function</th><th>Purpose</th></tr>
+        <tr>
+            <td><code>generate_hashed_password(password)</code></td>
+            <td>Returns bcrypt hash of the plaintext password</td>
+        </tr>
+        <tr>
+            <td><code>verify_password(plain, hashed)</code></td>
+            <td>Compares plaintext against stored hash; returns <code>bool</code></td>
+        </tr>
+        <tr>
+            <td><code>authenticate_user(username, password, db)</code></td>
+            <td>Looks up user, verifies password and active status; returns <code>User</code> or <code>None</code></td>
+        </tr>
+        <tr>
+            <td><code>create_access_token(data)</code></td>
+            <td>Signs a JWT with <code>sub</code>, <code>id</code>, <code>exp</code> using HS256</td>
+        </tr>
+        <tr>
+            <td><code>get_current_user(token, db)</code></td>
+            <td>FastAPI dependency &mdash; decodes JWT, fetches user, raises <code>401</code> if invalid</td>
+        </tr>
+    </table>
+
+    <h3>User Management Endpoints (routers/authentication.py)</h3>
+    <table>
+        <tr><th>Endpoint</th><th>Purpose</th></tr>
+        <tr><td><code>POST /create-user</code></td><td>Register a new user (bcrypt-hashed password)</td></tr>
+        <tr><td><code>POST /access-token</code></td><td>Login and receive a JWT bearer token</td></tr>
+        <tr><td><code>POST /activate-user</code></td><td>Re-enable a deactivated user account</td></tr>
+        <tr><td><code>POST /deactivate-user</code></td><td>Disable a user account (blocks login)</td></tr>
+    </table>
+
+    <h3>Remaining</h3>
+    <ul>
+        <li>Apply <code>Depends(get_current_user)</code> to task CRUD routes once they are built.</li>
+        <li>Scope task queries by <code>current_user.id</code> so users only see their own tasks.</li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--  10. LOGGING & MONITORING                                     -->
+<!-- ============================================================ -->
+<div class="section" id="logging">
+    <h2>10. Logging &amp; Monitoring</h2>
+
+    <h3>Current State</h3>
+    <p>
+        <code>logger.py</code> provides structured JSON logs with a
+        <code>RotatingFileHandler</code> (10 MB max, 5 backups) and a console
+        handler. Log level and file name are driven by <code>properties.yaml</code>.
+    </p>
+
+    <h3>Production Enhancements Needed</h3>
+    <ul>
+        <li>
+            <strong>Request-level logging middleware</strong> &mdash; Log every
+            incoming request (method, path, status code, latency) automatically.
+        </li>
+        <li>
+            <strong>Correlation IDs</strong> &mdash; Attach a unique
+            <code>X-Request-ID</code> to each request and include it in every
+            log entry so you can trace a single request across all log lines.
+        </li>
+        <li>
+            <strong>Suppress <code>echo=True</code> in production</strong>
+            &mdash; The SQLAlchemy engine's <code>echo</code> flag should be
+            <code>False</code> outside development to avoid flooding logs.
+        </li>
+        <li>
+            <strong>Health check log suppression</strong> &mdash; Uptime
+            monitors hit <code>/health</code> frequently; filter these out
+            to reduce noise.
+        </li>
+        <li>
+            <strong>External log aggregation (optional)</strong> &mdash; In a
+            cloud deployment, stream JSON logs to a service like Datadog,
+            Grafana Loki, or CloudWatch for search and alerting.
+        </li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--  11. TESTING STRATEGY                                         -->
+<!-- ============================================================ -->
+<div class="section" id="testing">
+    <h2>11. Testing Strategy</h2>
+
+    <h3>Tools</h3>
+    <ul>
+        <li><code>pytest</code> &mdash; test runner.</li>
+        <li><code>httpx.AsyncClient</code> (or <code>TestClient</code>) &mdash;
+            for calling FastAPI endpoints in tests.</li>
+        <li>In-memory SQLite (<code>sqlite:///:memory:</code>) &mdash; fast,
+            isolated DB per test session.</li>
+    </ul>
+
+    <h3>Test Categories</h3>
+    <table>
+        <tr><th>Category</th><th>What to Test</th><th>Example</th></tr>
+        <tr>
+            <td>Unit</td>
+            <td>Individual functions, schema validation</td>
+            <td>Verify <code>TaskSchema</code> rejects empty title</td>
+        </tr>
+        <tr>
+            <td>Integration</td>
+            <td>Endpoint &rarr; DB round-trip</td>
+            <td>POST /tasks &rarr; GET /tasks/{id} returns same data</td>
+        </tr>
+        <tr>
+            <td>Auth</td>
+            <td>Protected route access</td>
+            <td>Request without token returns 401</td>
+        </tr>
+        <tr>
+            <td>Edge Cases</td>
+            <td>Invalid input, not-found, duplicates</td>
+            <td>GET /tasks/9999 returns 404</td>
+        </tr>
+    </table>
+
+    <h3>conftest.py Pattern</h3>
+<pre>
+@pytest.fixture
+def test_db():
+    engine = create_engine("sqlite:///:memory:")
+    Base.metadata.create_all(bind=engine)
+    TestSession = sessionmaker(bind=engine)
+    session = TestSession()
+    yield session
+    session.close()
+
+@pytest.fixture
+def client(test_db):
+    def override_get_db():
+        yield test_db
+    app.dependency_overrides[get_db] = override_get_db
+    with TestClient(app) as c:
+        yield c
+    app.dependency_overrides.clear()
+</pre>
+</div>
+
+<!-- ============================================================ -->
+<!--  12. DOCKER                                                   -->
+<!-- ============================================================ -->
+<div class="section" id="docker">
+    <h2>12. Docker &amp; Containerisation</h2>
+
+    <h3>Dockerfile</h3>
+<pre>
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8000
+CMD ["uvicorn", "main:taskmanager", "--host", "0.0.0.0", "--port", "8000"]
+</pre>
+
+    <h3>docker-compose.yml (dev with PostgreSQL)</h3>
+<pre>
+version: "3.9"
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: taskmanager
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+</pre>
+</div>
+
+<!-- ============================================================ -->
+<!--  13. CI / CD                                                  -->
+<!-- ============================================================ -->
+<div class="section" id="cicd">
+    <h2>13. CI / CD Pipeline (GitHub Actions)</h2>
+
+    <h3>Pipeline Stages</h3>
+<pre>
+  ┌─────────┐     ┌──────────┐     ┌──────────┐     ┌──────────┐
+  │  Lint   │ ──▶ │   Test   │ ──▶ │  Build   │ ──▶ │  Deploy  │
+  │ ruff    │     │  pytest  │     │  Docker  │     │  Vercel  │
+  └─────────┘     └──────────┘     └──────────┘     └──────────┘
+</pre>
+
+    <h3>Workflow File (.github/workflows/ci.yml)</h3>
+<pre>
+name: CI/CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest --tb=short -q
+
+  deploy:
+    needs: lint-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: "--prod"
+</pre>
+</div>
+
+<!-- ============================================================ -->
+<!--  14. VERCEL DEPLOYMENT                                        -->
+<!-- ============================================================ -->
+<div class="section" id="deployment">
+    <h2>14. Vercel Deployment</h2>
+
+    <p>
+        Vercel can host Python serverless functions. FastAPI is compatible via
+        a small adapter configuration.
+    </p>
+
+    <h3>Step-by-Step</h3>
+    <ol>
+        <li>
+            <strong>Install Vercel CLI</strong>
+            <br><code>npm i -g vercel</code>
+        </li>
+        <li>
+            <strong>Create <code>vercel.json</code></strong> in the project root:
+        </li>
+    </ol>
+
+<pre>
+{
+  "builds": [
+    {
+      "src": "main.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "main.py"
+    }
+  ]
+}
+</pre>
+
+    <ol start="3">
+        <li>
+            <strong>Expose the ASGI app object</strong> &mdash; Vercel's Python
+            runtime looks for a variable called <code>app</code> by default. In
+            <code>main.py</code>, add an alias:
+            <br><code>app = taskmanager</code>
+        </li>
+        <li>
+            <strong>Create <code>requirements.txt</code></strong> with pinned
+            versions (Vercel reads this automatically):
+        </li>
+    </ol>
+
+<pre>
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pyyaml
+python-jose[cryptography]
+passlib[bcrypt]
+httpx
+</pre>
+
+    <ol start="5">
+        <li>
+            <strong>Set environment variables</strong> in the Vercel dashboard
+            (Settings &rarr; Environment Variables):
+            <code>DATABASE_URL</code>, <code>JWT_SECRET_KEY</code>,
+            <code>ENVIRONMENT=prod</code>.
+        </li>
+        <li>
+            <strong>Use a hosted PostgreSQL</strong> &mdash; Since Vercel is
+            serverless and has no persistent filesystem, SQLite will not work
+            in production. Use <strong>Vercel Postgres</strong>,
+            <strong>Neon</strong>, or <strong>Supabase</strong> as the database.
+        </li>
+        <li>
+            <strong>Deploy</strong>
+            <br><code>vercel --prod</code>
+        </li>
+    </ol>
+
+    <h3>Important Notes</h3>
+    <ul>
+        <li>Vercel serverless functions have a <strong>10-second timeout</strong>
+            on the Hobby plan (60s on Pro). Keep endpoints fast.</li>
+        <li>No persistent filesystem &mdash; file-based SQLite and local log
+            files will not persist across invocations. Use a hosted DB and
+            stream logs to stdout (Vercel captures stdout automatically).</li>
+        <li>Cold starts add ~1-2s latency on the first request after idle.
+            The <code>/health</code> endpoint can be pinged by an uptime
+            monitor to keep the function warm.</li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--  15. SECURITY HARDENING                                       -->
+<!-- ============================================================ -->
+<div class="section" id="security">
+    <h2>15. Security Hardening</h2>
+
+    <table>
+        <tr><th>Concern</th><th>Action</th></tr>
+        <tr>
+            <td>CORS</td>
+            <td>
+                Add <code>CORSMiddleware</code> with explicit
+                <code>allow_origins</code> (not <code>["*"]</code> in prod).
+            </td>
+        </tr>
+        <tr>
+            <td>Secrets management</td>
+            <td>
+                All secrets in <code>.env</code> or platform env vars.
+                Never hardcode. Add <code>.env</code> to <code>.gitignore</code>.
+            </td>
+        </tr>
+        <tr>
+            <td>Input validation</td>
+            <td>
+                Pydantic enforces schema on every request. Add
+                <code>max_length</code> on string fields to prevent abuse.
+            </td>
+        </tr>
+        <tr>
+            <td>SQL injection</td>
+            <td>
+                SQLAlchemy ORM parameterises all queries automatically.
+                Never use raw string concatenation for SQL.
+            </td>
+        </tr>
+        <tr>
+            <td>Rate limiting</td>
+            <td>
+                Use <code>slowapi</code> to cap requests per IP
+                (e.g. 100 req/min).
+            </td>
+        </tr>
+        <tr>
+            <td>Password storage</td>
+            <td>
+                Hash with <code>bcrypt</code> via <code>passlib</code>.
+                Never store plaintext.
+            </td>
+        </tr>
+        <tr>
+            <td>Error leakage</td>
+            <td>
+                Global exception handler returns generic messages in prod.
+                Stack traces logged server-side only.
+            </td>
+        </tr>
+        <tr>
+            <td>HTTPS</td>
+            <td>
+                Vercel enforces HTTPS by default. If self-hosting, terminate
+                TLS at a reverse proxy (nginx / Caddy).
+            </td>
+        </tr>
+        <tr>
+            <td>Dependency auditing</td>
+            <td>
+                Pin versions in <code>requirements.txt</code>. Run
+                <code>pip-audit</code> or Dependabot to catch CVEs.
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--  16. LEARNING OUTCOMES                                        -->
+<!-- ============================================================ -->
+<div class="section" id="learning">
+    <h2>16. Learning Outcomes</h2>
+
+    <p>By completing this production-grade build, you will demonstrate:</p>
+    <ul>
+        <li>Designing and structuring a layered FastAPI application.</li>
+        <li>Using SQLAlchemy 2.0 ORM with mixins and mapped columns.</li>
+        <li>Writing Pydantic v2 schemas for request validation and response serialisation.</li>
+        <li>Implementing JWT-based authentication from scratch.</li>
+        <li>Managing configuration via YAML and environment variables.</li>
+        <li>Structured JSON logging with correlation IDs.</li>
+        <li>Writing unit and integration tests with pytest and TestClient.</li>
+        <li>Database migrations with Alembic.</li>
+        <li>Containerising a Python app with Docker and Docker Compose.</li>
+        <li>Setting up a CI/CD pipeline with GitHub Actions.</li>
+        <li>Deploying a serverless FastAPI app to Vercel.</li>
+        <li>Applying security best practices (CORS, rate limiting, secret management).</li>
+    </ul>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
